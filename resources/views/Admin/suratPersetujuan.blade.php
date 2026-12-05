@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Surat Keterangan Persetujuan</title>
+    <title>Kitir Tanda Bukti Pengurusan Dokumen — Desa Jarak</title>
     <!-- Favicon / Logo Satu Jarak -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('images/logo.png') }}">
@@ -15,20 +15,43 @@
         }
 
         body {
-            font-family: "Times New Roman", serif;
-            font-size: 12pt;
-            color: #000;
-            margin: 40px auto;
-            padding: 0 35px;
-            max-width: 850px;
-            line-height: 1.5;
+            font-family: "Times New Roman", Georgia, serif;
+            font-size: 11.5pt;
+            color: #111;
+            margin: 32px auto;
+            padding: 0 36px;
+            max-width: 820px;
+            line-height: 1.55;
+            background: #fff;
         }
 
-        /* KOP SURAT */
+        /* TOMBOL CETAK */
+        .actions {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .actions button {
+            padding: 10px 22px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background: #0B3828;
+            color: #fff;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .actions button:hover {
+            background: #15533F;
+        }
+
+        /* KOP SURAT (Mengacu Referensi) */
         .header {
-            border-bottom: 4px double #000;
-            padding-bottom: 12px;
-            margin-bottom: 25px;
+            border-bottom: 1.5px solid #9ca3af;
+            padding-bottom: 14px;
+            margin-bottom: 28px;
         }
 
         .kop-table {
@@ -38,108 +61,191 @@
 
         .kop-table td {
             border: none;
-            padding: 2px 5px;
+            padding: 0;
             vertical-align: middle;
         }
 
         .logo {
-            width: 105px;
-            text-align: center;
+            width: 90px;
+            padding-right: 12px !important;
+            text-align: left;
         }
 
         .logo img {
-            width: 85px;
-            height: 85px;
+            width: 78px;
+            height: 78px;
             object-fit: contain;
+            display: block;
         }
 
-        .kop-text {
-            text-align: center;
+        .kop-title {
+            border-left: 1px solid #d1d5db !important;
+            padding-left: 14px !important;
+            text-align: left;
+            font-family: "Times New Roman", Georgia, serif;
         }
 
-        .kop-text h2,
-        .kop-text h3,
-        .kop-text p {
-            margin: 1px 0;
-        }
-
-        .kop-text h3 {
-            font-size: 14pt;
-            font-weight: normal;
-        }
-
-        .kop-text h2 {
-            font-size: 17pt;
+        .kop-title h3 {
+            margin: 0;
+            font-size: 12.5pt;
             font-weight: bold;
+            letter-spacing: 0.3px;
+            line-height: 1.3;
         }
 
-        .kop-text p {
-            font-size: 10pt;
+        .kop-title h2 {
+            margin: 2px 0 0;
+            font-size: 14.5pt;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+            line-height: 1.25;
         }
 
-        /* JUDUL SURAT */
+        .kop-contact {
+            text-align: right;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8.2pt;
+            line-height: 1.45;
+            color: #222;
+            width: 235px;
+        }
+
+        .kop-contact p {
+            margin: 0;
+        }
+
+        .kop-contact strong {
+            font-weight: 700;
+        }
+
+        /* JUDUL KITIR */
         .title {
             text-align: center;
-            margin: 28px 0;
+            margin: 24px 0 22px;
         }
 
         .title h3 {
+            margin: 0;
+            font-size: 13pt;
+            font-weight: bold;
             text-decoration: underline;
-            margin-bottom: 4px;
+            text-underline-offset: 3px;
         }
 
         .title p {
-            margin-top: 4px;
+            margin: 3px 0 0;
+            font-size: 11pt;
         }
 
-        /* ISI SURAT */
+        /* ISI KITIR */
         .content {
             text-align: justify;
         }
 
-        table.data {
-            margin: 14px 0 14px 25px;
+        .content p {
+            margin: 0 0 14px;
+        }
+
+        .content .indent-block {
+            padding-left: 36px;
+        }
+
+        .meta-code {
+            font-size: 10pt;
+            color: #374151;
+            margin-top: 2px;
+        }
+
+        /* TABEL FORMULIR PENGAJU */
+        table.form-table {
+            width: 100%;
+            margin: 22px 0 36px;
             border-collapse: collapse;
+            table-layout: fixed;
         }
 
-        table.data td {
-            padding: 3px 8px;
+        table.form-table td {
+            border: 1px solid #222;
+            padding: 10px 12px;
             vertical-align: top;
+            font-size: 11pt;
         }
 
-        /* TANDA TANGAN */
-        .signature {
-            width: 260px;
-            margin: 45px 0 0 auto;
-            text-align: center;
+        table.form-table td.label-col {
+            width: 34%;
+            font-weight: normal;
         }
 
-        .signature .name {
-            margin-top: 75px;
-            font-weight: bold;
-            text-decoration: underline;
+        table.form-table td.value-col {
+            width: 66%;
         }
 
-        /* TOMBOL CETAK */
-        .actions {
-            text-align: center;
-            margin-bottom: 25px;
+        table.form-table tr.signature-row td {
+            height: 92px;
         }
 
-        .actions button {
-            padding: 10px 20px;
-            cursor: pointer;
-            border: none;
-            border-radius: 5px;
-            background: #198754;
-            color: white;
-            font-size: 14px;
+        /* FOOTER CATATAN (Mengacu Referensi) */
+        .doc-footer {
+            margin-top: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .footer-box {
+            border-top: 1px solid #9ca3af;
+            padding-top: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 155px;
+            flex-shrink: 0;
+        }
+
+        .footer-brand img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .footer-brand-text {
+            font-size: 8.5pt;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #0B3828;
+        }
+
+        .footer-brand-sub {
+            display: block;
+            font-size: 7.5pt;
+            font-weight: 400;
+            color: #4b5563;
+        }
+
+        .footer-notes {
+            font-size: 7.5pt;
+            line-height: 1.4;
+            color: #222;
+        }
+
+        .footer-notes strong {
+            display: block;
+            margin-bottom: 1px;
+        }
+
+        .footer-notes ol {
+            margin: 0;
+            padding-left: 14px;
         }
 
         @media print {
             @page {
                 size: A4;
-                margin: 20mm;
+                margin: 18mm 20mm;
             }
 
             body {
@@ -159,7 +265,7 @@
 
     <!-- TOMBOL CETAK -->
     <div class="actions">
-        <button onclick="window.print()">Cetak Surat</button>
+        <button onclick="window.print()">Cetak Kitir / Tanda Bukti</button>
     </div>
 
     <!-- KOP SURAT -->
@@ -173,124 +279,112 @@
                     >
                 </td>
 
-                <td class="kop-text">
+                <td class="kop-title">
                     <h3>PEMERINTAH KABUPATEN KEDIRI</h3>
                     <h3>KECAMATAN PLOSOKLATEN</h3>
                     <h2>PEMERINTAH DESA JARAK</h2>
-                    <p>
-                        Alamat: [Alamat Resmi Kantor Desa Jarak]
-                    </p>
-                    <p>
-                        Email: desajarak204@gmail.com
-                    </p>
+                </td>
+
+                <td class="kop-contact">
+                    <p><strong>Kantor Desa Jarak</strong></p>
+                    <p>Jarak Lor, Jarak, Kec. Plosoklaten</p>
+                    <p>Kabupaten Kediri, Jawa Timur 64175</p>
+                    <p><strong>E.</strong> desajarak204@gmail.com</p>
+                    <p><strong>www.desajarak.com</strong></p>
                 </td>
             </tr>
         </table>
     </div>
 
-    <!-- JUDUL SURAT -->
+    <!-- JUDUL KITIR -->
     <div class="title">
-        <h3>SURAT KETERANGAN PERSETUJUAN</h3>
-        <p>Nomor: [Nomor Surat]</p>
+        <h3>Tanda Bukti Pengurusan Dokumen</h3>
+        <p>Tanggal: {{ ($pengajuan->created_at ?? now())->timezone('Asia/Jakarta')->format('d/m/Y H.i.s') }}</p>
     </div>
 
-    <!-- ISI SURAT -->
+    <!-- ISI KITIR -->
     <div class="content">
+        @php
+            $jenisKegiatanFormatted = preg_replace('/\bkkn\b/i', 'KKN', ucfirst(trim((string) $pengajuan->jenis_kegiatan))) ?: 'KKN / Riset';
+            $identitasPemohon = ['oleh pemohon <strong>'.e($pengajuan->nama_lengkap).'</strong>'];
 
-        <p>Yang bertanda tangan di bawah ini:</p>
+            if ($pengajuan->nim) {
+                $identitasPemohon[] = 'dengan NIM <strong>'.e($pengajuan->nim).'</strong>';
+            }
 
-        <table class="data">
+            if ($pengajuan->nama_instansi) {
+                $identitasPemohon[] = 'asal instansi <strong>'.e($pengajuan->nama_instansi).'</strong>';
+            }
+
+            if ($pengajuan->program_studi) {
+                $identitasPemohon[] = 'Fakultas <strong>'.e($pengajuan->program_studi).'</strong>';
+            }
+        @endphp
+        <p>
+            Dinyatakan bahwa telah masuk persyaratan berupa dokumen untuk permohonan
+            <strong>{{ $jenisKegiatanFormatted }}</strong>
+            @if ($pengajuan->judul_kerjasama)
+                dengan judul <strong>{{ $pengajuan->judul_kerjasama }}</strong>
+            @endif
+            {!! implode(', ', $identitasPemohon) !!}.
+        </p>
+
+        <div class="indent-block">
+            <p>
+                Tanda bukti ini <strong>WAJIB</strong> di-print dan ditunjukkan kepada petugas di
+                <strong>Loby Utama</strong> Kantor Desa Jarak saat pengambilan.
+            </p>
+
+            <p>
+                <strong>
+                    Pengurusan dan pengambilan surat persetujuan resmi dilakukan pada jam kerja
+                    pukul 08.00 - 13.00 WIB.
+                </strong>
+            </p>
+        </div>
+
+        <p>
+            Kitir tanda pengurusan ini sah sebagai bukti bahwa berkas pengajuan
+            <strong>{{ $jenisKegiatanFormatted }}</strong> telah diterima dan diverifikasi melalui sistem
+            <strong>SatuJarak</strong> sebagai pengantar sebelum mendapatkan <strong>persetujuan resmi dari Pemerintah Desa Jarak</strong>
+        </p>
+
+        <!-- TABEL FORMULIR -->
+        <table class="form-table">
             <tr>
-                <td>Nama</td>
-                <td>:</td>
-                <td>[Nama Kepala Desa / Pejabat Berwenang]</td>
+                <td class="label-col">Tanggal Mengajukan</td>
+                <td class="value-col"></td>
             </tr>
-
             <tr>
-                <td>Jabatan</td>
-                <td>:</td>
-                <td>Kepala Desa Jarak</td>
+                <td class="label-col">Nama Pengaju</td>
+                <td class="value-col"></td>
+            </tr>
+            <tr class="signature-row">
+                <td class="label-col">Tanda Tangan Pengaju</td>
+                <td class="value-col"></td>
             </tr>
         </table>
-
-        <p>
-            Dengan ini menerangkan bahwa permohonan kerja sama/kegiatan
-            berikut:
-        </p>
-
-        <table class="data">
-            <tr>
-                <td>Nama Pemohon</td>
-                <td>:</td>
-                <td>{{ $pengajuan->nama_lengkap }}</td>
-            </tr>
-
-            <tr>
-                <td>NIM</td>
-                <td>:</td>
-                <td>{{ $pengajuan->nim ?: '-' }}</td>
-            </tr>
-
-            <tr>
-                <td>Instansi</td>
-                <td>:</td>
-                <td>{{ $pengajuan->nama_instansi }}</td>
-            </tr>
-
-            <tr>
-                <td>Program Studi</td>
-                <td>:</td>
-                <td>{{ $pengajuan->program_studi ?: '-' }}</td>
-            </tr>
-
-            <tr>
-                <td>Jenis Kegiatan</td>
-                <td>:</td>
-                <td>{{ $pengajuan->jenis_kegiatan }}</td>
-            </tr>
-
-            <tr>
-                <td>Judul Kegiatan</td>
-                <td>:</td>
-                <td>{{ $pengajuan->judul_kerjasama }}</td>
-            </tr>
-
-            <tr>
-                <td>Waktu Pelaksanaan</td>
-                <td>:</td>
-                <td>
-                    {{ $pengajuan->tanggal_mulai?->format('d-m-Y') ?: '-' }}
-                    s.d.
-                    {{ $pengajuan->tanggal_selesai?->format('d-m-Y') ?: '-' }}
-                </td>
-            </tr>
-        </table>
-
-        <p>
-            Berdasarkan permohonan yang telah diajukan, Pemerintah Desa Jarak
-            menyatakan bahwa permohonan tersebut
-            <strong>DISETUJUI</strong> untuk dilaksanakan dengan tetap
-            memperhatikan ketentuan dan koordinasi yang berlaku di lingkungan
-            Pemerintah Desa Jarak.
-        </p>
-
-        <p>
-            Demikian surat keterangan persetujuan ini dibuat agar dapat
-            dipergunakan sebagaimana mestinya.
-        </p>
-
     </div>
 
-    <!-- TANDA TANGAN -->
-    <div class="signature">
-        <p>
-            Jarak, {{ now()->translatedFormat('d F Y') }}
-        </p>
+    <!-- FOOTER CATATAN -->
+    <div class="doc-footer">
+        <div class="footer-box">
+            <div class="footer-brand">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo SatuJarak">
+                <div class="footer-brand-text">
+                    SatuJarak
+                    <span class="footer-brand-sub">Pelayanan Publik Desa</span>
+                </div>
+            </div>
 
-        <p>Kepala Desa Jarak</p>
-
-        <div class="name">
-            [Moh Toha]
+            <div class="footer-notes">
+                <strong>Catatan:</strong>
+                <ol>
+                    <li>Kitir ini merupakan tanda bukti pengurusan dokumen sebelum diterbitkannya surat persetujuan resmi dari Pemerintah Desa Jarak, bukan surat persetujuan resmi langsung.</li>
+                    <li>Tanda bukti wajib dicetak (print) dan ditunjukkan kepada petugas di Loby Utama Kantor Desa Jarak pada jam kerja (08.00 - 13.00 WIB).</li>
+                    <li>Pelaksanaan kegiatan ({{ $pengajuan->tanggal_mulai?->format('d-m-Y') ?: '-' }} s.d. {{ $pengajuan->tanggal_selesai?->format('d-m-Y') ?: '-' }}) baru dapat dijalankan setelah menerima surat persetujuan resmi dari Desa Jarak.</li>
+                </ol>
+            </div>
         </div>
     </div>
 

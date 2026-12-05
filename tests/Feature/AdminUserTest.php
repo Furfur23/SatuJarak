@@ -194,10 +194,10 @@ class AdminUserTest extends TestCase
             'catatan_admin' => 'Berkas telah lengkap dan disetujui.',
         ])->assertRedirect(route('admin.pengajuan.show', $pengajuan->id));
 
-        // 4. User melihat status berubah menjadi Selesai dan tombol unduh surat aktif
+        // 4. User melihat status berubah menjadi Selesai dan tombol unduh kitir aktif
         $userResponseUpdated = $this->actingAs($user)->get(route('pengajuan.show', $pengajuan->id));
         $userResponseUpdated->assertOk();
         $userResponseUpdated->assertSee('Selesai');
-        $userResponseUpdated->assertSee('Unduh Surat Persetujuan');
+        $userResponseUpdated->assertSee('Unduh Kitir Persetujuan');
     }
 }

@@ -843,7 +843,11 @@ h1, h2, h3, h4, h5, h6 { margin: 0; }
         </a>
       </div>
       <h1 class="page-heading">Detail Pengajuan</h1>
-      <p class="page-sub">Pantau status dan riwayat proses pengajuan kamu di sini.</p>
+      @if (in_array($status, ['Selesai', 'disetujui'], true))
+        <p class="page-sub">Pengajuan Anda telah disetujui, Anda dipersilahkan mengunduh kitir persetujuan pada rincian pengajuan di bawah ini.</p>
+      @else
+        <p class="page-sub">Pantau status dan riwayat proses pengajuan kamu di sini, atau cek melalui notifikasi Gmail untuk melihat perkembangan status dan riwayat terbaru dari admin.</p>
+      @endif
 
       @if (session('success'))
         <div class="alert alert-success d-flex align-items-center gap-2 mb-4" style="border-radius: 14px; font-size: 14px;" role="alert">
@@ -875,7 +879,7 @@ h1, h2, h3, h4, h5, h6 { margin: 0; }
           <h3 class="info-card-title"><i class="bi bi-person-lines-fill"></i> Rincian Pengajuan</h3>
           @if ($pengajuan->status === 'Selesai')
             <a href="{{ route('pengajuan.surat', $pengajuan->id) }}" target="_blank" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1" style="border-radius: 999px;">
-              <i class="bi bi-printer"></i> Unduh Surat Persetujuan
+              <i class="bi bi-printer"></i> Unduh Kitir Persetujuan
             </a>
           @endif
         </div>

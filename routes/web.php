@@ -8,11 +8,13 @@ use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Auth\UserAuthController;
 use App\Http\Controllers\PengajuanController;
 use App\Http\Controllers\UmkmController;
+use App\Models\Layanan;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Publik ----------
 Route::get('/', function () {
-    $layanans = \App\Models\Layanan::aktif()->orderBy('urutan', 'asc')->get();
+    $layanans = Layanan::aktif()->orderBy('urutan', 'asc')->get();
+
     return view('welcome', compact('layanans'));
 })->name('home');
 Route::redirect('/layanan', '/#layanan')->name('layanan');
@@ -33,7 +35,7 @@ Route::post('/logout', [UserAuthController::class, 'logout'])->name('logout');
 // ---------- Login admin ----------
 // URL disembunyikan via .env — tidak terdaftar secara publik.
 // Percobaan login gagal dibatasi berdasarkan email + IP di controller.
-$secretPath = env('ADMIN_SECRET_LOGIN_PATH', 'portal-desa-rahasia-2026');
+$secretPath = env('ADMIN_SECRET_LOGIN_PATH', 'secretadmin-satujarak123');
 Route::get($secretPath, [AdminLoginController::class, 'showLoginForm'])->name('admin.login.form');
 Route::post($secretPath, [AdminLoginController::class, 'login'])
     ->name('admin.login.submit');

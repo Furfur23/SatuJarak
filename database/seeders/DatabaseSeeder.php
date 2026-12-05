@@ -15,17 +15,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Akun Admin
-        User::updateOrCreate(
-            ['email' => 'admin@satujarak.desa.id'],
-            [
-                'name' => 'Administrator SatuJarak',
-                'password' => 'adminjarak2026',
-                'is_admin' => true,
-                'role' => 'Admin',
-                'status' => 'Aktif',
-            ]
-        );
+        // Akun Admin (diambil dari .env agar kredensial tidak tertulis di repository)
+        $adminEmail = env('ADMIN_EMAIL');
+        $adminPassword = env('ADMIN_PASSWORD');
+
+        if ($adminEmail && $adminPassword) {
+            User::updateOrCreate(
+                ['email' => $adminEmail],
+                [
+                    'name' => 'Administrator SatuJarak',
+                    'password' => $adminPassword,
+                    'is_admin' => true,
+                    'role' => 'Admin',
+                    'status' => 'Aktif',
+                ]
+            );
+        } else {
+            $this->command?->warn('ADMIN_EMAIL atau ADMIN_PASSWORD belum diatur di .env. Pembuatan akun admin dilewati.');
+        }
 
         $this->call([
             LayananSeeder::class,

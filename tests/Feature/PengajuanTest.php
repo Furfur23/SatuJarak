@@ -36,6 +36,8 @@ class PengajuanTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Budi Santoso');
         $response->assertSee('Menunggu Verifikasi');
+        $response->assertSee('notifikasi Gmail');
+        $response->assertDontSee('dipersilahkan mengunduh kitir persetujuan');
     }
 
     public function test_user_cannot_view_others_pengajuan(): void
@@ -113,5 +115,53 @@ class PengajuanTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Belum Ada Pengajuan');
         $response->assertSee('Buat Pengajuan Sekarang');
+    }
+
+    public function test_finished_pengajuan_renders_kitir_tanda_bukti_pengurusan(): void
+    {
+        $user = User::factory()->create(['is_admin' => false]);
+        $pengajuan = Pengajuan::create([
+            'user_id' => $user->id,
+            'nama_lengkap' => 'Adam Rahmatulloh',
+            'nim' => '24051204162',
+            'email_pemohon' => 'adam@example.com',
+            'no_hp' => '081234567890',
+            'nama_instansi' => 'Universitas Negeri Surabaya',
+            'program_studi' => 'Teknik Informatika',
+            'jenis_kegiatan' => 'kkn',
+            'judul_kerjasama' => 'Digitalisasi Layanan Desa',
+            'status' => 'Selesai',
+        ]);
+
+        $detailResponse = $this->actingAs($user)->get(route('pengajuan.show', $pengajuan->id));
+        $detailResponse->assertOk();
+        $detailResponse->assertSee('dipersilahkan mengunduh kitir persetujuan');
+
+        $response = $this->actingAs($user)->get(route('pengajuan.surat', $pengajuan->id));
+
+        $response->assertOk();
+        $response->assertSee('Tanda Bukti Pengurusan Dokumen');
+        $response->assertSee('<strong>KKN</strong>', false);
+        $response->assertDontSee('<strong>kkn</strong>', false);
+        $response->assertSee('dengan judul');
+        $response->assertSee('Digitalisasi Layanan Desa');
+        $response->assertDontSee('(Digitalisasi Layanan Desa)');
+        $response->assertSee('Adam Rahmatulloh');
+        $response->assertSee('24051204162');
+        $response->assertSee('asal instansi');
+        $response->assertSee('Universitas Negeri Surabaya');
+        $response->assertSee('Fakultas');
+        $response->assertSee('Teknik Informatika');
+        $response->assertDontSee('(Teknik Informatika)');
+        $response->assertDontSee('@if');
+        $response->assertDontSee('@endif');
+        $response->assertDontSee('#SATUJARAKDESAJARAK');
+        $response->assertSee('Loby Utama');
+        $response->assertSee('08.00 - 13.00 WIB');
+        $response->assertSee('bukan surat persetujuan resmi langsung');
+        $response->assertSee('Tanggal Mengajukan');
+        $response->assertSee('Nama Pengaju');
+        $response->assertSee('Tanda Tangan Pengaju');
+        $response->assertDontSee('SURAT KETERANGAN PERSETUJUAN');
     }
 }
