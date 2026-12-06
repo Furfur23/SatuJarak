@@ -2,33 +2,38 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\PengajuanBaruAdminMail;
+use App\Mail\StatusPengajuanUserMail;
 use App\Models\Pengajuan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class PengajuanController extends Controller
 {
     // ── User: Daftar / Form pengajuan (wajib login) ─────────
     public function index(Request $request)
     {
-    // Jika yang login adalah Admin, arahkan ke halaman kelola pengajuan milik Admin
-    if (Auth::user()->is_admin) {
-        return redirect()->route('admin.pengajuan.index');
-    }
+        // Jika yang login adalah Admin, arahkan ke halaman kelola pengajuan milik Admin
+        if (Auth::user()->is_admin) {
+            return redirect()->route('admin.pengajuan.index');
+        }
 
-    $pengajuans = Auth::user()->pengajuans()->latest()->get();
-    $action = $request->query('action', $pengajuans->isEmpty() ? 'create' : 'list');
+        $pengajuans = Auth::user()->pengajuans()->latest()->get();
+        $action = $request->query('action', $pengajuans->isEmpty() ? 'create' : 'list');
 
-    return view('User.userpengajuan', compact('pengajuans', 'action'));
+        return view('User.userpengajuan', compact('pengajuans', 'action'));
     }
 
     // ── User: Detail / konfirmasi pengajuan ──────────────────
     public function show(Pengajuan $pengajuan)
     {
         // Proteksi otorisasi: hanya pemilik pengajuan atau admin yang berhak melihat
-        if ($pengajuan->user_id !== Auth::id() && ! Auth::user()->is_admin        ) {
-    abort(403, 'Anda tidak memiliki hak akses untuk melihat rincian pengajuan ini        .');
-    }
+        if ($pengajuan->user_id !== Auth::id() && ! Auth::user()->is_admin) {
+            abort(403, 'Anda tidak memiliki hak akses untuk melihat rincian pengajuan ini        .');
+        }
 
         return view('User.detailpengajuan', compact('pengajuan'));
     }
@@ -104,6 +109,8 @@ class PengajuanController extends Controller
 
         $pengajuan = Pengajuan::create($data);
 
+        $this->notifyAdminNewSubmission($pengajuan);
+
         return redirect()->route('pengajuan.show', $pengajuan->id)
             ->with('success', 'Pengajuan berhasil dikirim! Silakan pantau perkembangan permohonan Anda di halaman ini.');
     }
@@ -159,7 +166,17 @@ class PengajuanController extends Controller
             'catatan_admin' => ['nullable', 'string'],
         ]);
 
+        $previousStatus = $pengajuan->status;
+        $previousCatatan = $pengajuan->catatan_admin;
+
         $pengajuan->update($data);
+
+        $hasActionableStatus = in_array($pengajuan->status, ['Sedang Diproses', 'Selesai', 'Ditolak'], true);
+        $hasChanged = $pengajuan->status !== $previousStatus || $pengajuan->catatan_admin !== $previousCatatan;
+
+        if ($hasActionableStatus && $hasChanged) {
+            $this->notifyUserStatusUpdated($pengajuan);
+        }
 
         return redirect()->route('admin.pengajuan.show', $pengajuan->id)
             ->with('success', "Status pengajuan #{$pengajuan->id} berhasil diperbarui ke \"{$pengajuan->status}\".");
@@ -175,5 +192,73 @@ class PengajuanController extends Controller
         abort_unless($pengajuan->status === 'Selesai', 403);
 
         return view('Admin.suratPersetujuan', compact('pengajuan'));
+    }
+
+    // Menampilkan kitir persetujuan melalui signed URL dari email notifikasi pemohon
+    public function kitirPersetujuanSigned(Pengajuan $pengajuan)
+    {
+        abort_unless($pengajuan->status === 'Selesai', 403);
+
+        return view('Admin.suratPersetujuan', compact('pengajuan'));
+    }
+
+    private function notifyAdminNewSubmission(Pengajuan $pengajuan): void
+    {
+        $adminEmail = config('mail.admin_address');
+
+        if (! filled($adminEmail)) {
+            Log::warning('Notifikasi email admin dilewati karena ADMIN_EMAIL belum dikonfigurasi.', [
+                'pengajuan_id' => $pengajuan->id,
+            ]);
+
+            return;
+        }
+
+        try {
+            Mail::to($adminEmail)->send(new PengajuanBaruAdminMail($pengajuan));
+        } catch (Throwable $e) {
+            Log::error('Gagal mengirim notifikasi email pengajuan baru ke admin.', [
+                'pengajuan_id' => $pengajuan->id,
+                'admin_email' => $adminEmail,
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    private function notifyUserStatusUpdated(Pengajuan $pengajuan): void
+    {
+        $pengajuan->loadMissing('user');
+
+        $recipientEmail = $this->resolveApplicantEmail($pengajuan);
+
+        if (! $recipientEmail) {
+            Log::warning('Notifikasi email pemohon dilewati karena alamat email tidak tersedia atau tidak valid.', [
+                'pengajuan_id' => $pengajuan->id,
+            ]);
+
+            return;
+        }
+
+        try {
+            Mail::to($recipientEmail)->send(new StatusPengajuanUserMail($pengajuan));
+        } catch (Throwable $e) {
+            Log::error('Gagal mengirim notifikasi email status pengajuan ke pemohon.', [
+                'pengajuan_id' => $pengajuan->id,
+                'recipient_email' => $recipientEmail,
+                'status' => $pengajuan->status,
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    private function resolveApplicantEmail(Pengajuan $pengajuan): ?string
+    {
+        foreach ([$pengajuan->email_pemohon, $pengajuan->user?->email] as $candidate) {
+            if (filled($candidate) && filter_var($candidate, FILTER_VALIDATE_EMAIL)) {
+                return (string) $candidate;
+            }
+        }
+
+        return null;
     }
 }

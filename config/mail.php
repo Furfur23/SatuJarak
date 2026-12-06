@@ -115,4 +115,16 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Notification Email Address
+    |--------------------------------------------------------------------------
+    |
+    | Alamat email admin yang digunakan untuk menerima notifikasi pengajuan
+    | baru dari masyarakat/mahasiswa melalui sistem SatuJarak.
+    |
+    */
+
+    'admin_address' => env('ADMIN_EMAIL'),
+
 ];

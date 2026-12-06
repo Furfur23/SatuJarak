@@ -14,44 +14,72 @@
             box-sizing: border-box;
         }
 
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: "Times New Roman", Georgia, serif;
             font-size: 11.5pt;
             color: #111;
-            margin: 32px auto;
-            padding: 0 36px;
-            max-width: 820px;
-            line-height: 1.55;
-            background: #fff;
+            line-height: 1.6;
+            background: #E9EFEA;
+            min-height: 100vh;
+            padding: 24px 16px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         /* TOMBOL CETAK */
         .actions {
+            width: 210mm;
+            max-width: 100%;
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
         .actions button {
-            padding: 10px 22px;
+            padding: 10px 24px;
             cursor: pointer;
             border: none;
-            border-radius: 6px;
+            border-radius: 999px;
             background: #0B3828;
             color: #fff;
             font-family: system-ui, -apple-system, sans-serif;
             font-size: 14px;
             font-weight: 600;
+            box-shadow: 0 2px 8px rgba(11, 56, 40, 0.22);
         }
 
         .actions button:hover {
             background: #15533F;
         }
 
+        .actions-hint {
+            margin-top: 8px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 12px;
+            color: #4b5e56;
+        }
+
+        /* LEMBAR KERTAS A4 (210mm x 297mm) */
+        .a4-sheet {
+            width: 210mm;
+            min-height: 297mm;
+            background: #FFFFFF;
+            padding: 18mm 20mm;
+            box-shadow: 0 12px 32px rgba(11, 56, 40, 0.14), 0 1px 4px rgba(0, 0, 0, 0.08);
+            border-radius: 2px;
+        }
+
         /* KOP SURAT (Mengacu Referensi) */
         .header {
             border-bottom: 1.5px solid #9ca3af;
-            padding-bottom: 14px;
-            margin-bottom: 28px;
+            padding-bottom: 12px;
+            margin-bottom: 24px;
         }
 
         .kop-table {
@@ -66,48 +94,48 @@
         }
 
         .logo {
-            width: 90px;
+            width: 74px;
             padding-right: 12px !important;
             text-align: left;
         }
 
         .logo img {
-            width: 78px;
-            height: 78px;
+            width: 64px;
+            height: 64px;
             object-fit: contain;
             display: block;
         }
 
         .kop-title {
             border-left: 1px solid #d1d5db !important;
-            padding-left: 14px !important;
+            padding-left: 12px !important;
             text-align: left;
             font-family: "Times New Roman", Georgia, serif;
         }
 
         .kop-title h3 {
             margin: 0;
-            font-size: 12.5pt;
+            font-size: 11pt;
             font-weight: bold;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.25px;
             line-height: 1.3;
         }
 
         .kop-title h2 {
             margin: 2px 0 0;
-            font-size: 14.5pt;
+            font-size: 13.5pt;
             font-weight: bold;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.35px;
             line-height: 1.25;
         }
 
         .kop-contact {
             text-align: right;
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 8.2pt;
-            line-height: 1.45;
+            font-size: 7.8pt;
+            line-height: 1.42;
             color: #222;
-            width: 235px;
+            width: 195px;
         }
 
         .kop-contact p {
@@ -121,7 +149,7 @@
         /* JUDUL KITIR */
         .title {
             text-align: center;
-            margin: 24px 0 22px;
+            margin: 22px 0 20px;
         }
 
         .title h3 {
@@ -133,8 +161,8 @@
         }
 
         .title p {
-            margin: 3px 0 0;
-            font-size: 11pt;
+            margin: 4px 0 0;
+            font-size: 10.5pt;
         }
 
         /* ISI KITIR */
@@ -147,26 +175,21 @@
         }
 
         .content .indent-block {
-            padding-left: 36px;
-        }
-
-        .meta-code {
-            font-size: 10pt;
-            color: #374151;
-            margin-top: 2px;
+            padding-left: 28px;
+            margin: 16px 0;
         }
 
         /* TABEL FORMULIR PENGAJU */
         table.form-table {
             width: 100%;
-            margin: 22px 0 36px;
+            margin: 22px 0 30px;
             border-collapse: collapse;
             table-layout: fixed;
         }
 
         table.form-table td {
-            border: 1px solid #222;
-            padding: 10px 12px;
+            border: 1px solid #1f2937;
+            padding: 10px 14px;
             vertical-align: top;
             font-size: 11pt;
         }
@@ -181,18 +204,18 @@
         }
 
         table.form-table tr.signature-row td {
-            height: 92px;
+            height: 96px;
         }
 
         /* FOOTER CATATAN (Mengacu Referensi) */
         .doc-footer {
-            margin-top: 24px;
+            margin-top: 22px;
             font-family: Arial, Helvetica, sans-serif;
         }
 
         .footer-box {
             border-top: 1px solid #9ca3af;
-            padding-top: 8px;
+            padding-top: 10px;
             display: flex;
             align-items: flex-start;
             gap: 14px;
@@ -202,7 +225,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            min-width: 155px;
+            min-width: 145px;
             flex-shrink: 0;
         }
 
@@ -228,13 +251,13 @@
 
         .footer-notes {
             font-size: 7.5pt;
-            line-height: 1.4;
+            line-height: 1.45;
             color: #222;
         }
 
         .footer-notes strong {
             display: block;
-            margin-bottom: 1px;
+            margin-bottom: 2px;
         }
 
         .footer-notes ol {
@@ -242,20 +265,83 @@
             padding-left: 14px;
         }
 
+        @media screen and (max-width: 840px) {
+            body {
+                padding: 16px 10px 28px;
+            }
+
+            .a4-sheet {
+                width: 100%;
+                min-height: auto;
+                padding: 20px 18px;
+            }
+
+            .kop-table,
+            .kop-table tbody,
+            .kop-table tr,
+            .kop-table td {
+                display: block;
+                width: 100% !important;
+            }
+
+            .logo {
+                padding-right: 0 !important;
+                margin-bottom: 8px;
+            }
+
+            .logo img {
+                margin: 0 auto;
+            }
+
+            .kop-title {
+                border-left: none !important;
+                padding-left: 0 !important;
+                text-align: center;
+                margin-bottom: 8px;
+            }
+
+            .kop-contact {
+                text-align: center;
+            }
+
+            .content .indent-block {
+                padding-left: 16px;
+            }
+
+            .footer-box {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
         @media print {
             @page {
-                size: A4;
+                size: A4 portrait;
                 margin: 18mm 20mm;
             }
 
+            html,
             body {
-                max-width: none;
+                background: #fff;
                 margin: 0;
                 padding: 0;
+                display: block;
+                min-height: auto;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
 
             .actions {
-                display: none;
+                display: none !important;
+            }
+
+            .a4-sheet {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
             }
         }
     </style>
@@ -265,9 +351,13 @@
 
     <!-- TOMBOL CETAK -->
     <div class="actions">
-        <button onclick="window.print()">Cetak Kitir / Tanda Bukti</button>
+        <button onclick="window.print()">Cetak / Unduh PDF Kitir</button>
+        <div class="actions-hint">
+            Pilih <strong>Simpan sebagai PDF / Save as PDF</strong> untuk menyimpan file.
+        </div>
     </div>
 
+    <main class="a4-sheet">
     <!-- KOP SURAT -->
     <div class="header">
         <table class="kop-table">
@@ -387,6 +477,7 @@
             </div>
         </div>
     </div>
+    </main>
 
 </body>
 </html>

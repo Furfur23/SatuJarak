@@ -48,6 +48,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/pengajuan', [PengajuanController::class, 'store'])->name('pengajuan.store');
 });
 
+// Tautan bertanda tangan (signed URL) untuk mengunduh/mencetak kitir persetujuan langsung dari email
+Route::get('/kitir-persetujuan/{pengajuan}', [PengajuanController::class, 'kitirPersetujuanSigned'])
+    ->middleware('signed')
+    ->name('pengajuan.kitir.signed');
+
 // ---------- Admin (wajib login + is_admin) ----------
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
