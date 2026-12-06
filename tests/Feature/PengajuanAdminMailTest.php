@@ -162,8 +162,8 @@ class PengajuanAdminMailTest extends TestCase
     {
         config([
             'mail.admin_reply_to_applicant' => false,
-            'mail.reply_to.address' => 'layanan@satujarak.web.id',
-            'mail.reply_to.name' => 'Layanan Desa Jarak',
+            'mail.support_reply_to.address' => 'layanan@satujarak.web.id',
+            'mail.support_reply_to.name' => 'Layanan Desa Jarak',
         ]);
 
         $user = User::factory()->create(['is_admin' => false]);

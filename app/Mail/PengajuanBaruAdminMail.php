@@ -37,10 +37,10 @@ class PengajuanBaruAdminMail extends Mailable
                 $this->pengajuan->email_pemohon,
                 $this->pengajuan->nama_lengkap ?: null
             );
-        } elseif (filled(config('mail.reply_to.address')) && filter_var(config('mail.reply_to.address'), FILTER_VALIDATE_EMAIL)) {
+        } elseif (filled(config('mail.support_reply_to.address')) && filter_var(config('mail.support_reply_to.address'), FILTER_VALIDATE_EMAIL)) {
             $replyTo[] = new Address(
-                (string) config('mail.reply_to.address'),
-                config('mail.reply_to.name') ?: null
+                (string) config('mail.support_reply_to.address'),
+                config('mail.support_reply_to.name') ?: null
             );
         }
 

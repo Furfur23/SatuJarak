@@ -137,7 +137,7 @@ return [
     |
     */
 
-    'reply_to' => [
+    'support_reply_to' => [
         'address' => env('MAIL_REPLY_TO_ADDRESS'),
         'name' => env('MAIL_REPLY_TO_NAME', env('MAIL_FROM_NAME', 'Layanan Desa Jarak')),
     ],

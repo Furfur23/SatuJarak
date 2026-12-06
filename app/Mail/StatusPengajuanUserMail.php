@@ -34,12 +34,12 @@ class StatusPengajuanUserMail extends Mailable
             default => "[SatuJarak] Pengajuan #{$kode} Sedang Diproses — Periksa Catatan Admin",
         };
 
-        $configuredReplyTo = config('mail.reply_to.address');
+        $configuredReplyTo = config('mail.support_reply_to.address');
         $replyAddress = filled($configuredReplyTo)
             ? (string) $configuredReplyTo
             : (config('mail.admin_address') ?: config('mail.from.address'));
         $replyName = filled($configuredReplyTo)
-            ? (string) (config('mail.reply_to.name') ?: 'Layanan Desa Jarak')
+            ? (string) (config('mail.support_reply_to.name') ?: 'Layanan Desa Jarak')
             : 'Admin Desa Jarak';
 
         $replyTo = [];
