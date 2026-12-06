@@ -9,6 +9,7 @@ use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Headers;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\URL;
 
@@ -33,15 +34,34 @@ class StatusPengajuanUserMail extends Mailable
             default => "[SatuJarak] Pengajuan #{$kode} Sedang Diproses — Periksa Catatan Admin",
         };
 
-        $replyAddress = config('mail.admin_address') ?: config('mail.from.address');
+        $configuredReplyTo = config('mail.reply_to.address');
+        $replyAddress = filled($configuredReplyTo)
+            ? (string) $configuredReplyTo
+            : (config('mail.admin_address') ?: config('mail.from.address'));
+        $replyName = filled($configuredReplyTo)
+            ? (string) (config('mail.reply_to.name') ?: 'Layanan Desa Jarak')
+            : 'Admin Desa Jarak';
+
         $replyTo = [];
         if (filled($replyAddress) && filter_var($replyAddress, FILTER_VALIDATE_EMAIL)) {
-            $replyTo[] = new Address($replyAddress, 'Admin Desa Jarak');
+            $replyTo[] = new Address($replyAddress, $replyName);
         }
 
         return new Envelope(
             replyTo: $replyTo,
             subject: $subject,
+        );
+    }
+
+    /**
+     * Get the message headers.
+     */
+    public function headers(): Headers
+    {
+        return new Headers(
+            text: [
+                'X-Auto-Response-Suppress' => 'OOF, AutoReply',
+            ],
         );
     }
 

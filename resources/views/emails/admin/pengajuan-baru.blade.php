@@ -76,7 +76,9 @@
                                 </tr>
                                 <tr>
                                     <td style="padding:10px 12px; border-bottom:1px solid #E8EFEA; color:#5F736B; vertical-align:top;">Email Pemohon</td>
-                                    <td style="padding:10px 12px; border-bottom:1px solid #E8EFEA; color:#1C231F; vertical-align:top;">{{ $pengajuan->email_pemohon }}</td>
+                                    <td style="padding:10px 12px; border-bottom:1px solid #E8EFEA; color:#1C231F; vertical-align:top;">
+                                        <a href="mailto:{{ $pengajuan->email_pemohon }}" style="color:#0B3828; font-weight:600; text-decoration:underline;">{{ $pengajuan->email_pemohon }}</a>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td style="padding:10px 12px; border-bottom:1px solid #E8EFEA; color:#5F736B; vertical-align:top;">No. HP / WhatsApp</td>

@@ -3,11 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail UMKM - Satu Jarak</title>
+    @php
+        $produkTitle = ($produk->nama ?? 'Detail UMKM').' — UMKM Desa Jarak | SatuJarak';
+        $produkDescription = \Illuminate\Support\Str::limit(
+            trim(strip_tags((string) ($produk->deskripsi ?: 'Produk UMKM asli warga Desa Jarak, Kecamatan Plosoklaten, Kabupaten Kediri. Hubungi pemilik usaha langsung melalui portal SatuJarak.'))),
+            155
+        );
+        $produkCanonical = route('detail-produk', $produk->slug ?: $produk->id);
+        $produkImage = $produk->foto_url;
+        $productSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            'name' => $produk->nama,
+            'description' => $produkDescription,
+            'image' => [$produkImage],
+            'url' => $produkCanonical,
+            'category' => $produk->jenis_produk ?: ($produk->kategori ?: 'UMKM'),
+            'brand' => [
+                '@type' => 'Organization',
+                'name' => $produk->pemilik ? 'UMKM '.$produk->pemilik.' — Desa Jarak' : 'UMKM Desa Jarak',
+            ],
+        ];
+        if (! empty($produk->harga_mulai)) {
+            $productSchema['offers'] = [
+                '@type' => 'Offer',
+                'priceCurrency' => 'IDR',
+                'price' => (string) $produk->harga_mulai,
+                'availability' => 'https://schema.org/InStock',
+                'url' => $produkCanonical,
+            ];
+        }
+    @endphp
+    <title>{{ $produkTitle }}</title>
     <!-- Favicon / Logo Satu Jarak -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('images/logo.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+    @include('partials.seo', [
+        'title' => $produkTitle,
+        'description' => $produkDescription,
+        'keywords' => implode(', ', array_filter([$produk->nama, $produk->jenis_produk, 'UMKM Desa Jarak', 'Plosoklaten Kediri', 'SatuJarak'])),
+        'canonical' => $produkCanonical,
+        'ogType' => 'product',
+        'ogImage' => $produkImage,
+        'jsonLd' => [
+            $productSchema,
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Potensi Desa', 'item' => route('potensi-desa')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => 'UMKM Desa Jarak', 'item' => route('laman-umkm')],
+                    ['@type' => 'ListItem', 'position' => 4, 'name' => $produk->nama, 'item' => $produkCanonical],
+                ],
+            ],
+        ],
+    ])
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">

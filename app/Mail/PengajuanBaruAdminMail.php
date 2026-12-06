@@ -9,6 +9,7 @@ use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Headers;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Str;
 
@@ -31,16 +32,33 @@ class PengajuanBaruAdminMail extends Mailable
         $judul = Str::limit((string) ($this->pengajuan->judul_kerjasama ?: 'Pengajuan Kerja Sama'), 70);
 
         $replyTo = [];
-        if (filled($this->pengajuan->email_pemohon) && filter_var($this->pengajuan->email_pemohon, FILTER_VALIDATE_EMAIL)) {
+        if (config('mail.admin_reply_to_applicant', true) && filled($this->pengajuan->email_pemohon) && filter_var($this->pengajuan->email_pemohon, FILTER_VALIDATE_EMAIL)) {
             $replyTo[] = new Address(
                 $this->pengajuan->email_pemohon,
                 $this->pengajuan->nama_lengkap ?: null
+            );
+        } elseif (filled(config('mail.reply_to.address')) && filter_var(config('mail.reply_to.address'), FILTER_VALIDATE_EMAIL)) {
+            $replyTo[] = new Address(
+                (string) config('mail.reply_to.address'),
+                config('mail.reply_to.name') ?: null
             );
         }
 
         return new Envelope(
             replyTo: $replyTo,
             subject: "[SatuJarak] Pengajuan Baru #{$kode} — {$jenis}: {$judul}",
+        );
+    }
+
+    /**
+     * Get the message headers.
+     */
+    public function headers(): Headers
+    {
+        return new Headers(
+            text: [
+                'X-Auto-Response-Suppress' => 'OOF, AutoReply',
+            ],
         );
     }
 

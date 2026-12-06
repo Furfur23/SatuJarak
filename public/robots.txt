@@ -1,2 +1,10 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /daftar
+Disallow: /userpengajuan
+Disallow: /detailpengajuan
+Disallow: /kitir-persetujuan
+
+Sitemap: https://satujarak.web.id/sitemap.xml

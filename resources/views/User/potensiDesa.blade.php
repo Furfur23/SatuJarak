@@ -3,11 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Potensi Desa - Satu Jarak</title>
+    <title>Potensi Desa Jarak — UMKM, Kuliner &amp; Wisata Sumber Ubalan | SatuJarak</title>
     <!-- Favicon / Logo Satu Jarak -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('images/logo.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+    @include('partials.seo', [
+        'title' => 'Potensi Desa Jarak — UMKM, Kuliner & Wisata Sumber Ubalan | SatuJarak',
+        'description' => 'Jelajahi potensi unggulan Desa Jarak, Kecamatan Plosoklaten, Kabupaten Kediri: katalog produk UMKM kuliner dan kerajinan warga serta destinasi wisata alam Sumber Ubalan.',
+        'keywords' => 'Potensi Desa Jarak, UMKM Desa Jarak, Wisata Desa Jarak, Sumber Ubalan Plosoklaten, Kuliner Desa Jarak Kediri, SatuJarak',
+        'canonical' => route('potensi-desa'),
+        'jsonLd' => [
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => 'Potensi Desa Jarak',
+                'url' => route('potensi-desa'),
+                'description' => 'Direktori potensi unggulan Desa Jarak, Plosoklaten, Kediri meliputi UMKM lokal dan wisata alam Sumber Ubalan.',
+                'inLanguage' => 'id-ID',
+            ],
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Potensi Desa', 'item' => route('potensi-desa')],
+                ],
+            ],
+        ],
+    ])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

@@ -127,4 +127,21 @@ return [
 
     'admin_address' => env('ADMIN_EMAIL'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Global Reply-To & Deliverability Settings
+    |--------------------------------------------------------------------------
+    |
+    | Mengatur alamat Reply-To pada domain resmi yang sama untuk mencegah
+    | penalti spam (FREEMAIL_FORGED_REPLYTO) saat mengirim dari domain sendiri.
+    |
+    */
+
+    'reply_to' => [
+        'address' => env('MAIL_REPLY_TO_ADDRESS'),
+        'name' => env('MAIL_REPLY_TO_NAME', env('MAIL_FROM_NAME', 'Layanan Desa Jarak')),
+    ],
+
+    'admin_reply_to_applicant' => (bool) env('MAIL_ADMIN_REPLY_TO_APPLICANT', true),
+
 ];

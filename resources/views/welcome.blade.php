@@ -4,13 +4,48 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>SatuJarak — Pintu layanan digital Desa Jarak</title>
+        <title>SatuJarak — Portal Layanan Digital &amp; Potensi Desa Jarak, Plosoklaten, Kediri</title>
         <!-- Favicon / Logo Satu Jarak -->
         <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
         <link rel="shortcut icon" type="image/x-icon" href="{{ asset('images/logo.png') }}">
         <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
-        <meta name="description"
-            content="Temukan semua layanan dan sistem informasi Desa Jarak, Kecamatan Plosoklaten, Kabupaten Kediri, dari satu alamat.">
+        @include('partials.seo', [
+            'title' => 'SatuJarak — Portal Layanan Digital & Potensi Desa Jarak, Plosoklaten, Kediri',
+            'description' => 'Portal resmi layanan digital Pemerintah Desa Jarak, Kecamatan Plosoklaten, Kabupaten Kediri. Akses pengajuan izin KKN/riset online, katalog UMKM lokal, dan wisata Sumber Ubalan dari satu alamat.',
+            'keywords' => 'SatuJarak, Satu Jarak, Desa Jarak, Desa Jarak Plosoklaten, Desa Jarak Kediri, Pemerintah Desa Jarak, Pengajuan KKN Desa Jarak, UMKM Desa Jarak, Wisata Sumber Ubalan, Portal Desa Jarak',
+            'canonical' => route('home'),
+            'jsonLd' => [
+                [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'WebSite',
+                    'name' => 'SatuJarak',
+                    'alternateName' => ['Satu Jarak', 'Portal Layanan Digital Desa Jarak'],
+                    'url' => route('home'),
+                    'inLanguage' => 'id-ID',
+                    'description' => 'Pintu layanan digital, pengajuan KKN dan riset, katalog UMKM, serta potensi wisata Desa Jarak, Kecamatan Plosoklaten, Kabupaten Kediri.',
+                ],
+                [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'GovernmentOrganization',
+                    'name' => 'Pemerintah Desa Jarak',
+                    'alternateName' => 'SatuJarak Desa Jarak',
+                    'url' => route('home'),
+                    'logo' => asset('images/logo.png'),
+                    'email' => 'mailto:layanan@satujarak.web.id',
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => 'Jarak Lor, Desa Jarak',
+                        'addressLocality' => 'Plosoklaten',
+                        'addressRegion' => 'Kabupaten Kediri, Jawa Timur',
+                        'postalCode' => '64175',
+                        'addressCountry' => 'ID',
+                    ],
+                    'sameAs' => [
+                        'https://www.instagram.com/ds.jarak',
+                    ],
+                ],
+            ],
+        ])
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700|figtree:400,500,600" rel="stylesheet">

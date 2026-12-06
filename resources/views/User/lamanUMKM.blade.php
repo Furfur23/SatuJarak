@@ -4,11 +4,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMKM Web - SatuJarak</title>
+    <title>Katalog UMKM Desa Jarak — Kuliner &amp; Kerajinan Lokal | SatuJarak</title>
     <!-- Favicon / Logo Satu Jarak -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('images/logo.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+    @php
+        $umkmListItems = $produks->values()->take(20)->map(fn ($item, $index) => [
+            '@type' => 'ListItem',
+            'position' => $index + 1,
+            'name' => $item->nama,
+            'url' => route('detail-produk', $item->slug ?: $item->id),
+        ])->all();
+    @endphp
+    @include('partials.seo', [
+        'title' => 'Katalog UMKM Desa Jarak — Kuliner & Kerajinan Lokal | SatuJarak',
+        'description' => 'Temukan produk UMKM asli warga Desa Jarak, Plosoklaten, Kabupaten Kediri: kuliner rumahan, jamu tradisional, jajanan, dan kerajinan lokal lengkap dengan kontak WhatsApp pemilik usaha.',
+        'keywords' => 'UMKM Desa Jarak, Produk Desa Jarak, Kuliner Desa Jarak, Kerajinan Desa Jarak, UMKM Plosoklaten Kediri, SatuJarak',
+        'canonical' => route('laman-umkm'),
+        'jsonLd' => [
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => 'Katalog UMKM Desa Jarak',
+                'url' => route('laman-umkm'),
+                'inLanguage' => 'id-ID',
+                'mainEntity' => [
+                    '@type' => 'ItemList',
+                    'itemListElement' => $umkmListItems,
+                ],
+            ],
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Potensi Desa', 'item' => route('potensi-desa')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => 'UMKM Desa Jarak', 'item' => route('laman-umkm')],
+                ],
+            ],
+        ],
+    ])
     <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

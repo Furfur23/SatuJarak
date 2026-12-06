@@ -3,11 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wisata Sumber Ubalan - Satu Jarak</title>
+    <title>Wisata Sumber Ubalan Desa Jarak — Plosoklaten, Kediri | SatuJarak</title>
     <!-- Favicon / Logo Satu Jarak -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('images/logo.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+    @include('partials.seo', [
+        'title' => 'Wisata Sumber Ubalan Desa Jarak — Plosoklaten, Kediri | SatuJarak',
+        'description' => 'Informasi lengkap destinasi wisata alam Sumber Ubalan di Desa Jarak, Kecamatan Plosoklaten, Kabupaten Kediri: mata air alami, hutan lindung, fasilitas wisata keluarga, dan rute kunjungan.',
+        'keywords' => 'Wisata Sumber Ubalan, Sumber Ubalan Desa Jarak, Wisata Plosoklaten Kediri, Wisata Alam Kediri, Desa Jarak, SatuJarak',
+        'canonical' => route('wisata.index'),
+        'jsonLd' => [
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'TouristAttraction',
+                'name' => 'Wisata Sumber Ubalan Desa Jarak',
+                'description' => 'Destinasi wisata alam mata air alami dan kawasan hutan lindung di Desa Jarak, Kecamatan Plosoklaten, Kabupaten Kediri, Jawa Timur.',
+                'url' => route('wisata.index'),
+                'image' => asset('images/logo.png'),
+                'isAccessibleForFree' => false,
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => 'Desa Jarak',
+                    'addressLocality' => 'Plosoklaten',
+                    'addressRegion' => 'Kabupaten Kediri, Jawa Timur',
+                    'postalCode' => '64175',
+                    'addressCountry' => 'ID',
+                ],
+            ],
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Potensi Desa', 'item' => route('potensi-desa')],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => 'Wisata Sumber Ubalan', 'item' => route('wisata.index')],
+                ],
+            ],
+        ],
+    ])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

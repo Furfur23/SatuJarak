@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Auth\UserAuthController;
 use App\Http\Controllers\PengajuanController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\UmkmController;
 use App\Models\Layanan;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,7 @@ Route::view('/potensi-desa/wisata', 'User.wisata')->name('wisata.index');
 Route::get('/potensi-desa/produk', [UmkmController::class, 'index'])->name('laman-umkm');
 Route::get('/potensi-desa/produk/{slug}', [UmkmController::class, 'show'])->name('detail-produk');
 Route::redirect('/potensi-desa/umkm', '/potensi-desa/produk');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 // ---------- Auth user (tamu saja) ----------
 Route::view('/login', 'auth.login')->name('login');

@@ -158,6 +158,33 @@ class PengajuanAdminMailTest extends TestCase
         $this->travelBack();
     }
 
+    public function test_admin_mail_uses_same_domain_reply_to_when_applicant_reply_to_is_disabled(): void
+    {
+        config([
+            'mail.admin_reply_to_applicant' => false,
+            'mail.reply_to.address' => 'layanan@satujarak.web.id',
+            'mail.reply_to.name' => 'Layanan Desa Jarak',
+        ]);
+
+        $user = User::factory()->create(['is_admin' => false]);
+        $pengajuan = Pengajuan::create([
+            'user_id' => $user->id,
+            'nama_lengkap' => 'Adam Rahmatulloh',
+            'nama_instansi' => 'Universitas Negeri Surabaya',
+            'email_pemohon' => 'adam@gmail.com',
+            'no_hp' => '081234567890',
+            'jenis_kegiatan' => 'kkn',
+            'judul_kerjasama' => 'KKN Desa Jarak',
+            'status' => 'Menunggu Verifikasi',
+        ]);
+
+        $mailable = new PengajuanBaruAdminMail($pengajuan);
+
+        $this->assertTrue($mailable->hasReplyTo('layanan@satujarak.web.id', 'Layanan Desa Jarak'));
+        $this->assertFalse($mailable->hasReplyTo('adam@gmail.com'));
+        $this->assertSame('OOF, AutoReply', $mailable->headers()->text['X-Auto-Response-Suppress'] ?? null);
+    }
+
     /**
      * @return array<string, mixed>
      */

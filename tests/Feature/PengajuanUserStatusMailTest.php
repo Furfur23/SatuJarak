@@ -246,6 +246,24 @@ class PengajuanUserStatusMailTest extends TestCase
         $this->travelBack();
     }
 
+    public function test_user_status_mail_prefers_same_domain_reply_to_when_configured(): void
+    {
+        config([
+            'mail.admin_address' => 'portaldesajarak@gmail.com',
+            'mail.reply_to.address' => 'layanan@satujarak.web.id',
+            'mail.reply_to.name' => 'Layanan Desa Jarak',
+        ]);
+
+        $user = User::factory()->create(['is_admin' => false]);
+        $pengajuan = $this->createPengajuan($user, ['status' => 'Selesai']);
+
+        $mailable = new StatusPengajuanUserMail($pengajuan);
+
+        $this->assertTrue($mailable->hasReplyTo('layanan@satujarak.web.id', 'Layanan Desa Jarak'));
+        $this->assertFalse($mailable->hasReplyTo('portaldesajarak@gmail.com'));
+        $this->assertSame('OOF, AutoReply', $mailable->headers()->text['X-Auto-Response-Suppress'] ?? null);
+    }
+
     /**
      * @param  array<string, mixed>  $overrides
      */
